@@ -1,0 +1,13 @@
+EM rounds women, men: [7, 7]
+MAIN share high risk women: ours 20.855 printed 21.024 (text 21%): passed
+MAIN share high risk men: ours 39.746 printed 18.086 (text 18%): failed
+side mean risk women: ours 0.5574 printed 0.573: failed
+side mean risk men: ours 0.6017 printed 0.571: failed
+side gap women minus men: ours -18.892 printed 2.938: failed
+gate N women: ours 1659 printed 1446: failed
+gate N men: ours 1370 printed 1233: failed
+RUNNER-UP (Chile, Table 3 panel B): MISS
+T1 (shuffle_seed=1788): women 0.000, men 0.000; must fail: failed as it must
+T2 (isco_digits=1): women 21.961, men 42.951; must fail: failed as it must
+T3 (by_sex=False): women 22.854, men 21.660; must fail: failed as it must
+T4 (drop_isic=[] age_min=0 age_max=200): women 20.677, men 46.078; must fail: failed as it must

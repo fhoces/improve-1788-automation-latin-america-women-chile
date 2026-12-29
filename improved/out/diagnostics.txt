@@ -1,0 +1,10 @@
+D1 (share_weight=None): women share 20.193 mean 0.5619 n 1659; men share 37.153 mean 0.5991 n 1370
+D2 (fit_weight=None): women share 19.789 mean 0.5572 n 1659; men share 35.203 mean 0.5948 n 1370
+D3 (glm_link='probit'): women share 20.329 mean 0.5567 n 1659; men share 39.425 mean 0.6014 n 1370
+D4 (link_rule='pairs'): women share 20.325 mean 0.5575 n 1659; men share 31.827 mean 0.5867 n 1370
+D5 (use_em=False): women share 19.182 mean 0.5546 n 1659; men share 35.156 mean 0.5965 n 1370
+D8 (isco_digits=4): women share 32.441 mean 0.5778 n 1648; men share 32.200 mean 0.5928 n 1341
+D7 occupation-based women: share 27.874 mean 0.5546
+D6 sample women: 1659; predicted p quartiles [0.275, 0.454, 0.584, 0.679, 0.784]
+D7 occupation-based men: share 36.657 mean 0.5965
+D6 sample men: 1370; predicted p quartiles [0.328, 0.451, 0.664, 0.723, 0.758]

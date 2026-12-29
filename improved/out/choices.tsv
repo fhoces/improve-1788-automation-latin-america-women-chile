@@ -1,0 +1,11 @@
+choice	switch	option used	place in the paper
+C1 sample	age_min, age_max, drop_isic	employed, aged 18 to 60, without agriculture, forestry, fishing and mining; 4-digit occupation code and years of education known	section 3; Table 1 notes
+C2 occupation link	isco_digits, link_rule	3-digit ISCO-08 group to every SOC 2010 code of the BLS crosswalk, one line per distinct SOC code with a Frey and Osborne probability	section 4
+C3 task items	MEASURES	the PIAAC items of Table A1, grouped into seven measures	section 3; Table A1
+C4 codes	computer_skip	1 to 5 as answered; computer items of non-users of a computer set to never (level of use 0); other non-answers missing	not stated
+C5 measures	(fixed)	items standardized with the survey weight, averaged, the average standardized again within the country	section 3
+C6 controls	edu_cut, age_groups	education above 13 years; age 26 to 40 and 41 to 60 (base 18 to 25); constant	section 4; Table 2
+C7 model	glm_link, fit_weight, by_sex	fractional binomial GLM, logit link, weight = survey weight x duplication weight, separate fits for women and men	section 4, eq. 1; footnote 4
+C8 EM	use_em, tol	Ibrahim (1990) reweighting with the standard normal density of the gap on the 0 to 1 scale; stop at a change below 1e-8	section 4, eq. 2
+C9 final probability	(fixed)	the fitted probability of the last round	section 4
+C10 shares	share_weight, cut	survey-weighted within each sex; high risk = probability of 0.70 or more	section 4; Table 3

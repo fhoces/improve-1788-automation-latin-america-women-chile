@@ -1,0 +1,5 @@
+file	address	date	sha256
+piaac/prgchlp1.csv	https://webfs.oecd.org/piaac/cy1-puf-data/CSV/prgchlp1.csv (OECD PIAAC public-use file, Chile, round 2; copy from the census project's work on study 1701, same address, downloaded there 2026-12-29)	2026-12-29	f4a790e5a9ab98cede7f1e9b03f60fa2a921477d9bba3c978748e0857bcda806
+dl/prgchlp1_sav.zip	https://webfs.oecd.org/piaac/cy1-puf-data/SPSS/prgchlp1_sav.zip (same file in SPSS form; read only for the variable and value labels)	2026-12-29	4faea2ccd8071b4e5f7ccb7ebcfdc530ab2f29b1a0b706f44736157bd0803bbc
+frey_osborne_2013.pdf	https://www.oxfordmartin.ox.ac.uk/downloads/academic/The_Future_of_Employment.pdf (copy from the census project's work on studies 394 and 1701)	2026-12-25	1d0ef561ebef9ececda63403a40860aa172be953fe2b050d27de8987c9e852fc
+isco_soc_crosswalk.xlsx	https://www.bls.gov/soc/isco_soc_crosswalk.xls (BLS, ISCO-08 to 2010 SOC, December 2010; bls.gov refuses scripts; copy from the public replication package of Tolan and others, Measuring the occupational impact of AI, as filed for study 394 and reused for 1701; not a web archive)	2026-12-10	4395e4afd9da5555e0ede821ad32dd113e1f98a0515df486d3ea4cb7db81ab3c

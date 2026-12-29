@@ -1,0 +1,90 @@
+FROZEN BEFORE ANY RESULT WAS COMPUTED. Tue Dec 29 00:58:58 PST 2026
+Study 1788: Egana-delSol, Bustelo, Ripani, Soler and Viollaz, "Automation in Latin America: Are Women at Higher Risk of Losing
+Their Jobs?", Technological Forecasting and Social Change 175 (2022), article 121333 (the journal version, open access).
+
+GATE AND ROUTE
+ Headline (census main output): Table 3 panel B, four countries pooled: women 21.148, men 18.909 percent at high risk. It needs the
+ World Bank STEP household surveys of Bolivia 2012 and Colombia 2012 (microdata.worldbank.org catalog 2011 and 2012: "Login to
+ access data ... user must be logged in", checked today) and of El Salvador 2013 (not found in the catalog search). A sign-in
+ stops that route (batch 8 rule). The headline is not rebuilt.
+ Runner-up that carries the level (precedent 1817): Chile alone, from the public PIAAC file. The paper estimates the model "for each
+ country separately" and for men and women separately (section 4) and prints the Chile values in Table 3. A result about AI
+ (automation risk from Frey and Osborne's computerisation probabilities).
+
+MAIN NUMBER (runner-up)
+ Table 3 panel B, row Chile: share of workers with a high risk of automation, women 21.024, men 18.086 (percent). The text of
+ section 5 says "Chile (21%)" for women and "Chile (18%)" for men.
+ Ours: the share of Chilean women and of Chilean men in the sample whose predicted probability is at least 0.70.
+MATCH RULE (the brief's words)
+ Within 4 percent in levels and the same direction; AND, since each number has two digits, it must round to the printed digits
+ (21 for women, 18 for men, the whole percent the text prints). Both conditions hold together, for each of the two. The runner-up
+ matches only when both the female and the male share match.
+ Side numbers (a miss keeps the level, reported): Table 3 panel A Chile mean risk, women 0.573, men 0.571 (round to two decimals:
+ 0.57 and 0.57); the gender gap in shares, 2.938 points, women higher (same direction); Table 1 / Table 3 N, 1446 women and 1233
+ men (a gate on the sample, reported; see SEEN below).
+
+INPUTS (inputs/SOURCES.tsv)
+ 1. OECD PIAAC public-use file, Chile (2014/15 round), https://webfs.oecd.org/piaac/cy1-puf-data/CSV/prgchlp1.csv. Labels read from
+    the SPSS copy at the same site. Final weight SPFWT0 (ready-made survey weight).
+ 2. Frey and Osborne probabilities for 702 SOC 2010 occupations, appendix table of "The Future of Employment" (2013, Oxford Martin
+    School; the paper cites the 2017 article, whose appendix prints the same table).
+ 3. BLS crosswalk ISCO-08 to 2010 SOC (bls.gov/soc/isco_soc_crosswalk.xls, December 2010); copy from a public replication package,
+    not a web archive.
+
+CHOICES (switch in code/settings.py; place in the paper)
+ C1 sample (section 3, Table 1 notes): C_D05 = 1 (employed); AGE_R 18 to 60; ISIC1C not A (agriculture, forestry, fishing) and not
+    B (mining); records with unknown industry kept. ISCO08_C must be a 4-digit code 1000 to 9999 (armed forces 0xxx and codes given
+    only at 1 or 2 digits dropped). YRSQUAL known. At least one valid item in each of the seven task measures. Unweighted counts.
+ C2 occupation link (section 4: "SOC 6 digits to ISCO 3 digits"): first three digits of ISCO08_C -> every 4-digit ISCO-08 code of
+    that 3-digit group in the BLS crosswalk -> its SOC 2010 codes -> Frey and Osborne probability. One duplicate line per distinct
+    SOC code with a probability (as in the census project's work on 1701). SOC codes outside the 702 drop; a worker whose group has
+    none drops.
+ C3 task items (Table A1, PIAAC column; labels from the PIAAC file):
+    ICT: G_Q05e spreadsheets, G_Q05g programming, G_Q05d transactions, G_Q05a e-mail, G_Q05c internet for work information
+         (the "simple internet use" row), G_Q05f word processing, G_Q05h real-time discussions, G_Q01b read letters memos mails,
+         G_Q02a write letters memos mails, G_Q06 level of computer use (1 to 3).
+    Managerial and communication: F_Q04b negotiating, F_Q03b planning others' activities, F_Q02b teaching, F_Q02e advising,
+         F_Q04a influencing.
+    Readiness to learn and creative problem solving: I_Q04j bottom of difficult things, I_Q04m look for additional information,
+         I_Q04h relate something new to what I know, I_Q04b relate new ideas to real life, I_Q04d like learning new things,
+         I_Q04l figure out how ideas fit together.
+    Self-organization: D_Q11a sequence of tasks, D_Q11b how you do your work (style), D_Q11c speed, D_Q11d working hours.
+    Marketing and accounting: G_Q01g read financial statements, G_Q03b calculate costs or budgets, G_Q03d calculator,
+         F_Q02d selling.
+    STEM quantitative: G_Q03f charts graphs tables, G_Q03g simple algebra or formulas, G_Q03h advanced math or statistics.
+    Physical: F_Q06b working physically for long.
+ C4 codes: 1 to 5 as answered (higher = more often or more); G_Q06 1 to 3. Valid skip of the computer items (non-users of a
+    computer at work): G_Q05x = 1 ("never") and G_Q06 = 0 (below "straightforward"). Don't know, refused, not stated: missing.
+ C5 measures (section 3, "standardization ... as in Acemoglu and Autor (2011)"): each item standardized over the country sample
+    (men and women together) with SPFWT0; the measure is the mean of the worker's non-missing standardized items; the measure is
+    then standardized again over the country sample with SPFWT0 (mean 0, standard deviation 1).
+ C6 controls (section 4 and Table 2): education high = YRSQUAL > 13 (base: 13 or less); age groups 26-40 and 41-60 (base 18-25);
+    constant. Nothing else (Table 2 lists no other control; footnote 8 drops firm size and public employment).
+ C7 model (section 4, eq. 1): fractional response GLM, binomial family, logit link, probabilities on the 0 to 1 scale; separate fits
+    for women and men; weight = SPFWT0 x duplication weight (the paper: "weight by the product of the individual weights ... and
+    the duplication weight").
+ C8 EM (eq. 2, Ibrahim 1990): start with duplication weights 1/J; then w_ij = phi(y_hat_i - y_ij) / sum_j phi(y_hat_i - y_ij), phi
+    the standard normal density, y_hat the predicted probability on the 0-1 scale; refit with SPFWT0 x w_ij; stop when the largest
+    change of any weight is below 1e-8 (at most 500 rounds).
+ C9 final probability (section 4): y_hat_i, the fitted probability of the last round (the weights sum to one, so "the product of
+    the final weights and the predicted value" is y_hat_i).
+ C10 shares and means of Table 3: weighted with SPFWT0 within each sex (a population statement). High risk: y_hat >= 0.70.
+
+TESTS THAT MUST FAIL (the runner-up rule must not pass for both women and men)
+ T1 Frey and Osborne probabilities shuffled across SOC codes (seed 1788).
+ T2 planted wrong merge key: occupation linked at ISCO 1 digit instead of 3.
+ T3 planted wrong aggregation: one model for men and women together and the share taken over everyone (no sex split of the fit).
+ T4 planted wrong filter: agriculture, forestry, fishing and mining kept and all ages kept.
+ A test that passes is reported as such and weakens the check.
+
+DIAGNOSTICS (after the result only, never a candidate for the level)
+ D1 unweighted shares; D2 no SPFWT0 in the fit; D3 probit link; D4 one line per 4-digit ISCO x SOC pair; D5 the initial weights
+ (no EM), which the paper reports as a robustness check; D6 the sample count under C1.
+
+SEEN BEFORE THIS NOTE (input inspection, no result computed): counts of the Chile file. Employed aged 18 to 60 without industries A
+ and B: 1696 women, 1417 men (target 1446 and 1233). Variants tried for the count only: employees only (1158, 1025); without
+ households as employers T (1467, 1408); complete cases on all items with the computer skip as missing (846, 739). None gives the
+ printed N, so the printed N is not reproduced by any plain reading and the sample of C1 is kept. No probability, share or mean was
+ computed. The census project's work on 1701 (other paper, other model, US only) gave nothing on Chile.
+ADDED AFTER THE RESULT (Tue Dec 29 01:00:22 PST 2026): the frozen run gives women 20.855 (match) and men 39.746 (miss); runner-up MISS. Diagnostics D1 to D6 run as frozen, plus D7 (added now, marked): the occupation-based shares (equal-weight Frey and Osborne mean per worker >= 0.70) to locate the gap. Nothing in the frozen choices changed.
+ADDED AT THE SECOND CHECK (Tue Dec 29 01:14:11 PST 2026): the frozen note did not use the row counts printed in Tables 5 and A2 (Chile men 3013, women 2449 estimation rows, that is 2.44 and 1.69 a worker). A 3-digit link gives 8.62 and 6.09 here, a 4-digit link 2.81 and 1.92; Bolivia and Colombia fit 3 digits, El Salvador 2. C2 follows the text of section 4 and stays the frozen choice. The 4-digit reading is diagnostic D8 only (women 32.441, men 32.200: both miss). Nothing frozen changed.

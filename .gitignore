@@ -1,0 +1,10 @@
+__pycache__/
+*.pdf
+*.zip
+*.csv
+*.sav
+*.xls
+*.xlsx
+inputs/piaac/
+improved/inputs/*
+!improved/inputs/SOURCES.tsv
