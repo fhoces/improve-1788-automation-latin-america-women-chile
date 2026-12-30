@@ -5,14 +5,14 @@
 | Study | Automation in Latin America: Are Women at Higher Risk of Losing Their Jobs? |
 | Authors | Pablo Egana-delSol, Monserrat Bustelo, Laura Ripani, Nicolas Soler and Mariana Viollaz, 2022 |
 | Version used | Technological Forecasting and Social Change 175, article 121333 (online November 2021), https://doi.org/10.1016/j.techfore.2021.121333 |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 5 of 7: the chain runs from public files for Chile, a result the paper prints, and misses for men; mark "Chile only, the four-country headline needs survey files behind a sign-in" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 4 of 6: the chain runs from public files for Chile, a result the paper prints, and misses for men; mark "Chile only, the four-country headline needs survey files behind a sign-in" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 5.66 dollars at API list prices: 2.69 for the searches, the code and its checks and 2.97 for the second check and this repository |
 
 ## 1. Summary
-The authors published no code and no data, and three of their four surveys sit behind a sign-in. This improvement adds code written from the paper that computes the share of Chilean women and men at high risk of automation from the public OECD survey file for Chile, the Frey and Osborne probabilities and a public occupation crosswalk. It matches the printed share for Chilean women (20.9 against 21.0 percent) and misses the share for men (39.7 against 18.1 percent), so the score is 5.
+The authors published no code and no data, and three of their four surveys sit behind a sign-in. This improvement adds code written from the paper that computes the share of Chilean women and men at high risk of automation from the public OECD survey file for Chile, the Frey and Osborne probabilities and a public occupation crosswalk. It matches the printed share for Chilean women (20.9 against 21.0 percent) and misses the share for men (39.7 against 18.1 percent), so the score is 4.
 
 ## 2. What the authors published
 The article names its data (the OECD PIAAC survey for Chile, 2014, and the World Bank STEP surveys for Bolivia and Colombia, 2012, and El Salvador, 2013) and describes the method in section 4 and Appendix Table A1. No code, data or supplement was found. Searched on 23 December 2026 at scoring (the article page, GitHub, Zenodo, Hugging Face, Mendeley Data, IDEAS, Crossref; OSF, Harvard Dataverse and openICPSR could not be searched) and again on 29 December 2026 (GitHub repositories and code by title and author, DataCite): nothing. The 2020 working-paper version at the Inter-American Development Bank was not opened, because that site refuses automated requests.
